@@ -203,7 +203,12 @@ def test_image_response_exposes_ocr_candidate_only_for_confirmation(monkeypatch)
     from PIL import Image
 
     image = io.BytesIO()
-    Image.new("RGB", (20, 20), "white").save(image, format="PNG")
+    # Une image blanche minuscule peut être compressée sous le seuil API de
+    # 100 octets selon la version de Pillow. Ce motif garantit un vrai PNG
+    # suffisamment grand et rend le test identique sur macOS et Linux CI.
+    pixels = bytes((index * 37) % 256 for index in range(64 * 64))
+    Image.frombytes("L", (64, 64), pixels).save(image, format="PNG")
+    assert len(image.getvalue()) > 100
     monkeypatch.setattr(
         "agent.routers.chat.process_image_message",
         lambda *_, **__: {
