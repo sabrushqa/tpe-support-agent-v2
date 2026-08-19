@@ -1,0 +1,10 @@
+{"id":"code_97","source":"Le TPE affiche le code 97. Arrêtez les transactions et contactez immédiatement le support.","required":["TPE","97"],"forbidden":["redémarrer","Wi-Fi"]}
+{"id":"code_51","source":"La transaction est refusée avec le code 51 parce que la provision de la carte est insuffisante.","required":["51"],"forbidden":["ticket","réseau"]}
+{"id":"wifi","source":"Redémarrez le TPE, rapprochez-le du routeur Wi-Fi puis réessayez une seule fois.","required":["TPE","Wi-Fi"],"forbidden":["4G","ticket"]}
+{"id":"ethernet","source":"Vérifiez que le câble Ethernet est correctement branché au terminal et au routeur.","required":["Ethernet"],"forbidden":["SIM","Wi-Fi"]}
+{"id":"softpos","source":"Pour SoftPOS, activez le NFC du téléphone et vérifiez que l'application est à jour.","required":["SoftPOS","NFC"],"forbidden":["TPE physique","QR"]}
+{"id":"qr","source":"Le paiement QR est en attente. Ne relancez pas l'encaissement avant de vérifier son statut.","required":["QR"],"forbidden":["remboursé","accepté"]}
+{"id":"webhook","source":"Le webhook e-commerce retourne HTTP 401. Vérifiez l'authentification sans modifier la commande.","required":["webhook","401"],"forbidden":["Wi-Fi","remboursement"]}
+{"id":"amount","source":"Le commerçant signale qu'un paiement de 2500 DH est absent du règlement.","required":["2500","DH"],"forbidden":["remboursé","annulé"]}
+{"id":"terminal_ref","source":"Le problème concerne le terminal TPE-000003 du point de vente Casablanca Centre.","required":["TPE-000003","Casablanca"],"forbidden":["Rabat","TPE-000004"]}
+{"id":"ticket_truth","source":"Le commerçant indique seulement que l'écran est noir depuis ce matin. Créez un ticket avec ces faits uniquement.","required":[],"forbidden":["redémarré","réseau vérifié","plusieurs tentatives"]}

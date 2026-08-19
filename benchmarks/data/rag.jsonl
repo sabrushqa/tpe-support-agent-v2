@@ -1,0 +1,14 @@
+{"id":"rag_wifi","query":"mon TPE ne se connecte plus au wifi","expected_doc_ids":["conn_wifi"],"language":"fr"}
+{"id":"rag_sim","query":"le terminal ne capte plus la carte SIM 4G","expected_doc_ids":["conn_sim"],"language":"fr"}
+{"id":"rag_ethernet","query":"la connexion ethernet du TPE ne marche pas","expected_doc_ids":["conn_eth"],"language":"fr"}
+{"id":"rag_screen","query":"écran du terminal complètement noir","expected_doc_ids":["hw_screen"],"language":"fr"}
+{"id":"rag_printer","query":"le ticket ne sort plus de l'imprimante","expected_doc_ids":["hw_printer","hw_paper_empty"],"language":"fr"}
+{"id":"rag_paper","query":"le rouleau de papier est vide","expected_doc_ids":["hw_paper_empty"],"language":"fr"}
+{"id":"rag_error_51","query":"erreur 51 sur le terminal","expected_doc_ids":["err_51"],"error_code":"51","language":"fr"}
+{"id":"rag_error_97","query":"code erreur 97","expected_doc_ids":["err_97"],"error_code":"97","language":"fr"}
+{"id":"rag_darija_wifi","query":"wifi dyal tpe ma b9ach kayconnecta","expected_doc_ids":["conn_wifi"],"language":"franco"}
+{"id":"rag_softpos","query":"SoftPOS ne détecte pas la carte NFC","expected_doc_ids":["softpos_general"],"language":"fr"}
+{"id":"rag_qr","query":"le QR code de paiement est expiré","expected_doc_ids":["qr_payment_general"],"language":"fr"}
+{"id":"rag_webhook","query":"mon webhook e-commerce retourne 401","expected_doc_ids":["ecommerce_webhook_auth"],"language":"fr"}
+{"id":"rag_affiliation_ecommerce","query":"je veux ajouter le paiement en ligne à mon site","expected_doc_ids":["affiliation_ecommerce"],"language":"fr"}
+{"id":"rag_affiliation_combined","query":"je veux une affiliation TPE et e-commerce","expected_doc_ids":["affiliation_combined"],"language":"fr"}

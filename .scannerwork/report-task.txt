@@ -1,0 +1,6 @@
+projectKey=tpe-support-agent-v2
+serverUrl=http://127.0.0.1:9000
+serverVersion=26.8.0.126808
+dashboardUrl=http://127.0.0.1:9000/dashboard?id=tpe-support-agent-v2
+ceTaskId=755928aa-dcb2-448f-90d8-d5d756f1d5f6
+ceTaskUrl=http://127.0.0.1:9000/api/ce/task?id=755928aa-dcb2-448f-90d8-d5d756f1d5f6

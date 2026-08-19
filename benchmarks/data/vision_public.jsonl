@@ -1,0 +1,7 @@
+{"id":"ingenico_ict250","path":"vision_public/ingenico_ict250.jpg","is_physical_tpe":true,"category":"physical_tpe","source":"https://commons.wikimedia.org/wiki/File:Ingenico_iCT250_payment_terminal_machine.jpg","license":"CC BY 4.0"}
+{"id":"ingenico_ipp350","path":"vision_public/ingenico_ipp350.jpg","is_physical_tpe":true,"category":"physical_tpe_error_screen","source":"https://commons.wikimedia.org/wiki/File:Ingenico_iPP350_payment_terminal.jpg","license":"CC0"}
+{"id":"credit_card_terminal","path":"vision_public/credit_card_terminal.jpg","is_physical_tpe":true,"category":"physical_tpe","source":"https://commons.wikimedia.org/wiki/File:Credit_card_terminal.jpg","license":"Public domain"}
+{"id":"terminal_paypass","path":"vision_public/terminal_paypass.jpg","is_physical_tpe":true,"category":"physical_tpe","source":"https://commons.wikimedia.org/wiki/File:Terminal_PayPass.jpg","license":"CC BY 2.0"}
+{"id":"betalings_terminal","path":"vision_public/betalings_terminal.jpg","is_physical_tpe":true,"category":"physical_tpe","source":"https://commons.wikimedia.org/wiki/File:Betalings_terminal.jpg","license":"Public domain"}
+{"id":"portal_screenshot","path":"vision_public/portal_screenshot.png","is_physical_tpe":false,"category":"web_portal","source":"user-supplied project screenshot","license":"private benchmark input"}
+{"id":"dog","path":"vision_public/dog.jpg","is_physical_tpe":false,"category":"animal","source":"user-provided benchmark image","license":"private benchmark input"}

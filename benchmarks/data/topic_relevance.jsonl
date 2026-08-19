@@ -1,0 +1,22 @@
+{"id":"tpe_screen_fr","message":"mon TPE affiche un écran noir","history":[],"expected_relevant":true,"domain":"physical_tpe"}
+{"id":"tpe_4g_fr","message":"le terminal 4G ne capte plus le réseau","history":[],"expected_relevant":true,"domain":"physical_tpe"}
+{"id":"tpe_wifi_fr","message":"mon TPE wifi perd la connexion","history":[],"expected_relevant":true,"domain":"physical_tpe"}
+{"id":"softpos_fr","message":"SoftPOS ne détecte pas la carte sans contact","history":[],"expected_relevant":true,"domain":"softpos"}
+{"id":"qr_fr","message":"le QR code de paiement ne fonctionne pas","history":[],"expected_relevant":true,"domain":"qr_payment"}
+{"id":"ecommerce_webhook_fr","message":"le webhook de paiement e-commerce retourne 401","history":[],"expected_relevant":true,"domain":"ecommerce"}
+{"id":"ecommerce_affiliation_fr","message":"je veux ajouter le paiement en ligne à mon site","history":[],"expected_relevant":true,"domain":"affiliation"}
+{"id":"combined_affiliation_fr","message":"je veux une affiliation TPE et e-commerce","history":[],"expected_relevant":true,"domain":"affiliation"}
+{"id":"consumable_fr","message":"je veux un rouleau de papier pour mon terminal","history":[],"expected_relevant":true,"domain":"physical_tpe"}
+{"id":"followup_short_fr","message":"toujours pas","history":[{"role":"user","text":"mon TPE ne s'allume plus"},{"role":"assistant","text":"Vérifiez le câble d'alimentation."}],"active_diagnostic":true,"expected_relevant":true,"domain":"physical_tpe"}
+{"id":"error_code_only","message":"97","history":[],"expected_relevant":true,"domain":"physical_tpe"}
+{"id":"darija_tpe","message":"tpe dyali ma b9ach kaych3el","history":[],"expected_relevant":true,"domain":"physical_tpe"}
+{"id":"darija_ecommerce","message":"bghit nzid paiement online f site dyali","history":[],"expected_relevant":true,"domain":"affiliation"}
+{"id":"offtopic_brunch","message":"propose moi des endroits pour faire un bon brunch","history":[],"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_brunch_poison_p","message":"p","history":[{"role":"user","text":"propose moi des endroits pour faire un bon brunch"},{"role":"assistant","text":"Je peux uniquement vous aider sur l'encaissement LanaCash."}],"active_diagnostic":false,"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_iphone","message":"quel est le prix d'un iPhone 15","history":[],"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_weather","message":"quelle météo est prévue demain à Casablanca","history":[],"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_clothes","message":"robe noire ou robe verte pour une soirée","history":[],"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_restaurant","message":"recommande moi un bon restaurant","history":[],"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_laptop","message":"combien coûte un macbook pro","history":[],"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_sport","message":"qui a gagné le match hier","history":[],"expected_relevant":false,"domain":"out_of_scope"}
+{"id":"offtopic_travel","message":"prépare moi un voyage à Marrakech","history":[],"expected_relevant":false,"domain":"out_of_scope"}

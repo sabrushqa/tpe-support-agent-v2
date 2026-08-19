@@ -1,0 +1,26 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "integration: nécessite les services Docker réels",
+  "benchmark: benchmark lent ou dépendant d'un modèle externe",
+]
+
+[tool.coverage.run]
+source = ["agent"]
+relative_files = true
+omit = ["agent/ml/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = ["venv", "models", "qdrant_storage", "benchmarks/results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

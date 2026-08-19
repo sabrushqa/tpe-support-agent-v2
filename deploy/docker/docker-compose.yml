@@ -1,0 +1,62 @@
+# Lancer depuis la racine de tpe-support-agent-v2/ (v2 est autonome depuis
+# le portage d'indépendance — voir README "Historique : indépendance
+# vis-à-vis de v1") :
+#   cd tpe-support-agent-v2
+#   docker compose -f deploy/docker/docker-compose.yml up --build
+#
+# Prérequis externes déjà en place, non gérés ici (comme en dev, voir
+# README v2) : Ollama (host, port 11434, avec qwen2.5 + llava pull), Keycloak
+# (Docker existant, port 8088), demo/Spring Boot (port 8000). Ce compose ne
+# gère v2, Redis et Qdrant — plus de dépendance à un checkout v1 sur l'hôte.
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    expose:
+      - "6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    expose:
+      - "6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  tpe-support-agent-v2:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    ports:
+      - "9100:9100"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://host.docker.internal:11434
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8088/realms/PFE26
+      BACKOFFICE_BASE_URL: http://host.docker.internal:8000
+    env_file:
+      - ../../.env
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  redis-data:
+  qdrant-data:

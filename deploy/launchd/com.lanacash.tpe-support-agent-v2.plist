@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Équivalent macOS d'une unité systemd : lance v2 comme un service géré
+  (auto-restart en cas de crash, démarrage automatique à l'ouverture de
+  session), plutôt que via `nohup` manuel à chaque redémarrage.
+
+  v2 est autonome (voir README.md "Historique : indépendance vis-à-vis de
+  v1") : venv propre à v2, CWD = v2 lui-même, chemins de modèles résolus
+  via Path(__file__) donc indépendants du répertoire de lancement.
+
+  Remplacez les chemins absolus ci-dessous si le projet est ailleurs sur
+  la machine, puis :
+    cp deploy/launchd/com.lanacash.tpe-support-agent-v2.plist \
+       ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.lanacash.tpe-support-agent-v2.plist
+  Pour arrêter : launchctl unload ~/Library/LaunchAgents/com.lanacash.tpe-support-agent-v2.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.lanacash.tpe-support-agent-v2</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/sabrine/Desktop/LIVRABLE LANACASH/tpe-support-agent-v2/venv/bin/python3.14</string>
+        <string>-m</string>
+        <string>uvicorn</string>
+        <string>agent.main:app</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>9100</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/sabrine/Desktop/LIVRABLE LANACASH/tpe-support-agent-v2</string>
+
+    <!-- Redémarre le process s'il crashe, mais pas en boucle serrée s'il
+         échoue immédiatement à chaque fois (ex: Ollama down) -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/sabrine/Desktop/LIVRABLE LANACASH/tpe-support-agent-v2/deploy/logs/v2.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/sabrine/Desktop/LIVRABLE LANACASH/tpe-support-agent-v2/deploy/logs/v2.err.log</string>
+</dict>
+</plist>

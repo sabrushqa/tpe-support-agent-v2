@@ -1,0 +1,4 @@
+{"id":"synthetic_tpe_clear","path":"vision_synthetic/tpe_clear.png","is_physical_tpe":true,"category":"clear","dataset":"synthetic","generator":"OpenAI image generation"}
+{"id":"synthetic_tpe_partial","path":"vision_synthetic/tpe_partial.png","is_physical_tpe":true,"category":"partial_crop","dataset":"synthetic","generator":"OpenAI image generation"}
+{"id":"synthetic_tpe_blurry","path":"vision_synthetic/tpe_blurry.png","is_physical_tpe":true,"category":"motion_blur","dataset":"synthetic","generator":"OpenAI image generation"}
+{"id":"synthetic_tpe_black_screen","path":"vision_synthetic/tpe_black_screen.png","is_physical_tpe":true,"category":"black_screen_reflection","dataset":"synthetic","generator":"OpenAI image generation"}

@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Modèles ML et index RAG portés depuis v1 : lourds (~1,7 Go), régénérables
+# via le portage documenté dans README.md ("Historique : indépendance vis-à-vis
+# de v1") — à ne PAS committer sur GitHub (limite de taille de fichier/repo).
+models/
+qdrant_storage/
+
+deploy/logs/
+benchmarks/results/
+.DS_Store
+*.log

@@ -1,0 +1,6 @@
+{"id":"fr_code_97","clean_path":"audio_synthetic/fr_code_97_clean.wav","noisy_path":"audio_synthetic/fr_code_97_noisy.wav","language":"fr","transcript":"mon terminal affiche le code 97","codes":["97"]}
+{"id":"fr_code_51","clean_path":"audio_synthetic/fr_code_51_clean.wav","noisy_path":"audio_synthetic/fr_code_51_noisy.wav","language":"fr","transcript":"la transaction est refusée avec le code 51","codes":["51"]}
+{"id":"fr_wifi","clean_path":"audio_synthetic/fr_wifi_clean.wav","noisy_path":"audio_synthetic/fr_wifi_noisy.wav","language":"fr","transcript":"mon TPE ne se connecte plus au wifi","codes":[]}
+{"id":"darija_code_97","clean_path":"audio_synthetic/darija_code_97_clean.wav","noisy_path":"audio_synthetic/darija_code_97_noisy.wav","language":"ar","transcript":"التيبي ديالي كيعطيني الكود 97","codes":["97"]}
+{"id":"darija_code_51","clean_path":"audio_synthetic/darija_code_51_clean.wav","noisy_path":"audio_synthetic/darija_code_51_noisy.wav","language":"ar","transcript":"العملية ترفضات و بان ليا الكود 51","codes":["51"]}
+{"id":"darija_wifi","clean_path":"audio_synthetic/darija_wifi_clean.wav","noisy_path":"audio_synthetic/darija_wifi_noisy.wav","language":"ar","transcript":"التيبي ديالي ما بقاش كيتاصل بالويفي","codes":[]}

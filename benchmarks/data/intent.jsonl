@@ -1,0 +1,10 @@
+{"id":"intent_connectivity_1","text":"mon TPE 4G ne capte aucun réseau","expected":"connectivity","language":"fr"}
+{"id":"intent_connectivity_2","text":"wifi ma kayconnectach f tpe","expected":"connectivity","language":"franco"}
+{"id":"intent_transaction_1","text":"la transaction par carte est refusée","expected":"transaction","language":"fr"}
+{"id":"intent_transaction_2","text":"paiement kaytrefusa kol mera","expected":"transaction","language":"franco"}
+{"id":"intent_hardware_1","text":"le terminal ne s'allume plus","expected":"hardware","language":"fr"}
+{"id":"intent_hardware_2","text":"l'écran du TPE est cassé","expected":"hardware","language":"fr"}
+{"id":"intent_software_1","text":"la mise à jour du terminal reste bloquée","expected":"software","language":"fr"}
+{"id":"intent_unknown_brunch","text":"propose moi un endroit pour bruncher","expected":"unknown","language":"fr"}
+{"id":"intent_unknown_clothes","text":"robe noire ou robe verte","expected":"unknown","language":"fr"}
+{"id":"intent_unknown_ecommerce","text":"mon webhook e-commerce retourne 401","expected":"unknown","language":"fr"}
