@@ -7,12 +7,12 @@ correctement.
 """
 from __future__ import annotations
 
+import base64
 import time
 
+import jwt
 import pytest
 from fastapi import HTTPException
-from jose import jwt
-from jose.utils import long_to_base64
 
 from agent.core import auth
 from agent.core.config import settings
@@ -27,6 +27,11 @@ pytestmark = pytest.mark.skipif(rsa is None, reason="cryptography non installé"
 _KID = "test-key-1"
 
 
+def _base64url_uint(value: int) -> str:
+    raw = value.to_bytes((value.bit_length() + 7) // 8, "big")
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+
 @pytest.fixture(autouse=True)
 def _fake_jwks(monkeypatch):
     private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -37,8 +42,8 @@ def _fake_jwks(monkeypatch):
         "kid": _KID,
         "use": "sig",
         "alg": "RS256",
-        "n": long_to_base64(numbers.n).decode(),
-        "e": long_to_base64(numbers.e).decode(),
+        "n": _base64url_uint(numbers.n),
+        "e": _base64url_uint(numbers.e),
     }
     monkeypatch.setattr(auth, "_get_jwks", lambda: {"keys": [jwk]})
     monkeypatch.setattr(auth, "_jwks_cache", {"keys": [jwk]})

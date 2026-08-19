@@ -2,6 +2,11 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+.ruff_cache/
+.scannerwork/
+.coverage
+coverage.xml
+test-results.xml
 .env
 
 # Modèles ML et index RAG portés depuis v1 : lourds (~1,7 Go), régénérables

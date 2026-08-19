@@ -11,8 +11,9 @@ import logging
 import time
 
 import httpx
+import jwt
 from fastapi import Header, HTTPException, Request
-from jose import JWTError, jwt
+from jwt import InvalidTokenError
 
 from agent.core.audit import audit
 from agent.core.config import settings
@@ -97,9 +98,10 @@ def verify_token(authorization: str = Header(...)) -> AuthenticatedUser:
         if key is None:
             raise HTTPException(status_code=401, detail="Clé de signature inconnue")
 
+        signing_key = jwt.PyJWK.from_dict(key).key
         claims = jwt.decode(
             token,
-            key,
+            signing_key,
             algorithms=["RS256"],
             issuer=settings.keycloak_issuer_uri,
             # Le client "portail-affiliation" est un client PUBLIC Keycloak
@@ -115,7 +117,7 @@ def verify_token(authorization: str = Header(...)) -> AuthenticatedUser:
 
     except HTTPException:
         raise
-    except JWTError as exc:
+    except InvalidTokenError as exc:
         logger.warning("[auth] JWT invalide : %s", exc)
         raise HTTPException(status_code=401, detail="Token invalide ou expiré")
     except Exception:

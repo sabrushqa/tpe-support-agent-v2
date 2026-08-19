@@ -62,9 +62,13 @@ def load_intent_model() -> bool:
         (INTENT_MODEL_PATH, "XLM-RoBERTa"),
     ]:
         if path.exists():
-            _intent_tokenizer = AutoTokenizer.from_pretrained(str(path))
+            # Le chemin est local, vérifié ci-dessus ; aucun téléchargement
+            # Hugging Face non épinglé n'est effectué ici.
+            _intent_tokenizer = AutoTokenizer.from_pretrained(  # nosec B615
+                str(path), local_files_only=True
+            )
             _intent_model = AutoModelForSequenceClassification.from_pretrained(
-                str(path)
+                str(path), local_files_only=True  # nosec B615
             ).to(_get_device())
             _intent_model.eval()
             _intent_model_name = name

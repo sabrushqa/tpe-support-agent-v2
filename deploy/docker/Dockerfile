@@ -1,9 +1,6 @@
-# Image v2 — autonome depuis le portage d'indépendance (voir README
-# "Historique : indépendance vis-à-vis de v1"). Contient le code v2 ET les
-# modèles ML nécessaires (~1,7 Go : DarijaBERT/XLM-R finaux, spaCy NER —
-# PAS les checkpoints d'entraînement intermédiaires de v1, ~41 Go, jamais
-# chargés en prod) ainsi que la base RAG source (39 documents).
-# Plus de montage du checkout v1 : cette image se suffit à elle-même.
+# Image v2 construisible depuis le dépôt Git seul. Les modèles ML lourds ne
+# sont pas versionnés : sans volume de modèles, l'application utilise son
+# moteur de règles de secours. La base RAG source reste incluse dans le code.
 FROM python:3.11-slim
 
 WORKDIR /srv/tpe-support-agent-v2
@@ -22,10 +19,10 @@ RUN pip install --no-cache-dir "torch==2.13.0" \
       --index-url https://download.pytorch.org/whl/cpu \
     && pip install --no-cache-dir -r requirements.txt
 
-# Code + modèles. Le service Qdrant persiste son propre volume et l'application
-# reconstruit l'index depuis agent/ml/kb_documents.py au premier démarrage.
+# Le service Qdrant persiste son propre volume et l'application reconstruit
+# l'index depuis agent/ml/kb_documents.py au premier démarrage.
 COPY --chown=agent:agent agent ./agent
-COPY --chown=agent:agent models ./models
+RUN install -d -o agent -g agent ./models
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
